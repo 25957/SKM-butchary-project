@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKM Butchery | Fresh Meat & Meat Cutting - Mtubatuba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#222}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 20px;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:10}
+header img{height:55px;width:auto}
+nav a{margin-left:16px;text-decoration:none;color:#222;font-weight:bold;font-size:14px}
+.btn{background:#25D366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('hero.jpg');background-size:cover;background-position:center;color:#fff;padding:80px 20px;text-align:center;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero h1{font-size:36px;margin-bottom:10px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hero p{font-size:17px;margin-bottom:20px;max-width:600px}
+.hero .btn{background:#fff;color:#7A1A1A}
+section{padding:35px 20px;max-width:900px;margin:auto}
+h2{color:#7A1A1A;margin-bottom:12px;font-size:26px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#FFF5F5;border:1px solid #F0D0D0;padding:16px;border-radius:12px}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.cut-box{background:#7A1A1A;color:#fff;padding:25px;border-radius:16px}
+.cut-box h2{color:#fff}
+.hours{background:#FFF5F5;padding:20px;border-radius:12px;margin-top:15px}
+form{background:#F8F8F8;padding:20px;border-radius:16px;margin-top:20px}
+label{font-weight:bold;display:block;margin:14px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+form .btn{width:100%;margin-top:18px;font-size:17px;background:#25D366}
+.contact{background:#111;color:#fff;text-align:center}
+.contact a{color:#fff}
+footer{text-align:center;padding:15px;font-size:13px;color:#666}
+@media(max-width:600px){.cards,.gallery{grid-template-columns:1fr}nav{display:none}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.jpg" alt="SKM Butchery Logo">
+  <nav><a href="#meat">Meat</a><a href="#cutting">Cutting</a><a href="#gallery">Photos</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="https://wa.me/27660959434">WhatsApp Us</a>
+</header>
+
+<div class="hero">
+  <h1>Fresh Meat, Cut Right. Every Day.</h1>
+  <p>Your trusted butchery in Mtubatuba. Quality beef, mutton, chicken, boerewors & more.</p>
+  <div>
+    <a class="btn" href="#book">Book Meat Cutting →</a>
+    <a class="btn" style="background:#7A1A1A;color:#fff;margin-left:8px" href="tel:0359403302">Call Us</a>
+  </div>
+</div>
+
+<section id="meat">
+  <h2>Our Meat</h2>
+  <div class="cards">
+    <div class="card"><h3> Beef</h3><p>Steak, stew, mince, braai cuts</p></div>
+    <div class="card"><h3> Mutton & Goat</h3><p>Fresh, tender cuts</p></div>
+    <div class="card"><h3> Chicken</h3><p>Whole, pieces & braai packs</p></div>
+    <div class="card"><h3> Boerewors</h3><p>Our famous wors</p></div>
+    <div class="card"><h3> Offals</h3><p>Mala, liver, tripe & more</p></div>
+    <div class="card"><h3> Braai Packs</h3><p>Ready for the weekend</p></div>
+  </div>
+  <div class="hours">
+    <h3 style="color:#7A1A1A"> Trading Hours</h3>
+    <p><b>Mon - Fri:</b> 08h00 - 17h00<br>
+    <b>Sat & Public Holidays:</b> 08h00 - 15h00<br>
+    <b>Sunday:</b> Closed</p>
+  </div>
+</section>
+
+<section id="cutting">
+  <div class="cut-box">
+    <h2>🔪 Meat Cutting Service</h2>
+    <p style="font-size:17px;line-height:1.6">Have a freshly slaughtered cow? Bring it to us and we will <b>cut it for you at an affordable price.</b><br><br>
+    We cut it into neat, ready-to-cook pieces — you take it home packed and ready.<br><br>
+    <b>Cutting only.</b> Book below and we will confirm on WhatsApp.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Our Shop</h2>
+  <div class="gallery">
+    <img src="shop.jpg" alt="SKM Butchery Shopfront">
+    <img src="door.jpg" alt="SKM Butchery Door">
+    <img src="hero.jpg" alt="SKM Butchery Entrance">
+  </div>
+</section>
+
+<section id="book">
+  <h2>Book Meat Cutting</h2>
+  <p>Fill in the form — it will open WhatsApp to SKM Butchery with all your details ready to send.</p>
+  <form id="bookForm">
+    <label>Your Full Name *</label>
+    <input id="name" required placeholder="e.g. Thabo Mkhize">
+    <label>Your Phone Number *</label>
+    <input id="phone" required placeholder="e.g. 071 123 4567">
+    <label>Date You Want Cutting *</label>
+    <input id="date" type="date" required>
+    <label>How Many Cows? *</label>
+    <select id="cows"><option>1 Cow</option><option>2 Cows</option><option>3 Cows</option><option>More than 3</option></select>
+    <label>Size of Cow</label>
+    <select id="size"><option>Medium</option><option>Small</option><option>Large</option><option>Not Sure</option></select>
+    <label>Anything else? (optional)</label>
+    <textarea id="notes" rows="3" placeholder="e.g. I want more stew pieces, less steak"></textarea>
+    <button class="btn" type="submit">Send Booking on WhatsApp →</button>
+    <p style="text-align:center;font-size:13px;color:#666;margin-top:10px">It will open WhatsApp — just press Send.</p>
+  </form>
+</section>
+
+<section id="contact" class="contact">
+  <h2 style="color:#fff">Visit Us</h2>
+  <p>Lot 195 Inkosi Mtubatuba Road, Shop No. 10, Mtubatuba<br>
+   035 940 3302 |  066 095 9434<br>
+   skmbutchery@gmail.com</p><br>
+  <a class="btn" href="https://wa.me/27660959434">Chat on WhatsApp</a>
+</section>
+
+<footer>© 2026 SKM Butchery and Meat Supply. All rights reserved.</footer>
+
+<script>
+document.getElementById('bookForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var msg = "Hi SKM Butchery, I want to BOOK MEAT CUTTING.%0A%0A" +
+  "Name: " + document.getElementById('name').value + "%0A" +
+  "My Number: " + document.getElementById('phone').value + "%0A" +
+  "Date: " + document.getElementById('date').value + "%0A" +
+  "Cows: " + document.getElementById('cows').value + "%0A" +
+  "Size: " + document.getElementById('size').value + "%0A" +
+  "Notes: " + document.getElementById('notes').value;
+  window.open("https://wa.me/27660959434?text=" + msg, "_blank");
+});
+</script>
+</body>
+</html>
