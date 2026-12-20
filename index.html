@@ -87,26 +87,103 @@ footer{text-align:center;padding:15px;font-size:13px;color:#666}
   </div>
 </section>
 
-<section id="book">
-  <h2>Book Meat Cutting</h2>
-  <p>Fill in the form — it will open WhatsApp to SKM Butchery with all your details ready to send.</p>
-  <form id="bookForm">
-    <label>Your Full Name *</label>
-    <input id="name" required placeholder="e.g. Thabo Mkhize">
-    <label>Your Phone Number *</label>
-    <input id="phone" required placeholder="e.g. 071 123 4567">
-    <label>Date You Want Cutting *</label>
-    <input id="date" type="date" required>
-    <label>How Many Cows? *</label>
-    <select id="cows"><option>1 Cow</option><option>2 Cows</option><option>3 Cows</option><option>More than 3</option></select>
-    <label>Size of Cow</label>
-    <select id="size"><option>Medium</option><option>Small</option><option>Large</option><option>Not Sure</option></select>
-    <label>Anything else? (optional)</label>
-    <textarea id="notes" rows="3" placeholder="e.g. I want more stew pieces, less steak"></textarea>
-    <button class="btn" type="submit">Send Booking on WhatsApp →</button>
-    <p style="text-align:center;font-size:13px;color:#666;margin-top:10px">It will open WhatsApp — just press Send.</p>
-  </form>
+<section id="braai">
+  <div style="background:#FFF5F5;border:2px dashed #7A1A1A;padding:25px;border-radius:16px;text-align:center">
+    <h2> Braai At Our Shop</h2>
+    <p style="font-size:17px;line-height:1.6">Buy your meat from SKM and braai it right here.<br>
+    Bring your friends & family — we provide the fire & braai stand.<br>
+    <b>Book your spot below so we can prepare for you.</b></p><br>
+    <a class="btn" href="#book" onclick="showForm('braaiForm')">Book A Braai Spot →</a>
+  </div>
 </section>
+  
+<section id="book">
+  <h2>Book With Us</h2>
+  <p>Choose what you want to book — both go straight to SKM WhatsApp.</p>
+
+  <div style="display:flex;gap:10px;margin:20px 0">
+    <button onclick="showForm('cuttingForm')" id="btnCutting" class="btn" style="flex:1;background:#7A1A1A"> Meat Cutting</button>
+    <button onclick="showForm('braaiForm')" id="btnBraai" class="btn" style="flex:1;background:#ddd;color:#222"> Braai At Shop</button>
+  </div>
+
+  <!-- CUTTING FORM -->
+  <form id="cuttingForm">
+    <h3 style="color:#7A1A1A"> Book Meat Cutting</h3>
+    <label>Your Full Name *</label><input id="c_name" required placeholder="e.g. Thabo Mkhize">
+    <label>Your Phone Number *</label><input id="c_phone" required placeholder="e.g. 071 123 4567">
+    <label>Date You Want Cutting *</label><input id="c_date" type="date" required>
+    <label>How Many Cows? *</label>
+    <select id="c_cows"><option>1 Cow</option><option>2 Cows</option><option>3 Cows</option><option>More than 3</option></select>
+    <label>Size of Cow</label>
+    <select id="c_size"><option>Medium</option><option>Small</option><option>Large</option><option>Not Sure</option></select>
+    <label>Anything else?</label><textarea id="c_notes" rows="3" placeholder="e.g. I want more stew pieces"></textarea>
+    <button class="btn" type="submit">Send Cutting Booking on WhatsApp →</button>
+  </form>
+
+  <!-- BRAAI FORM -->
+  <form id="braaiForm" style="display:none">
+    <h3 style="color:#7A1A1A"> Book Braai At The Shop</h3>
+    <p style="font-size:14px">Buy meat from us and braai it at SKM. Bring your people, we handle the fire.</p>
+    <label>Your Full Name *</label><input id="b_name" required placeholder="e.g. Thabo Mkhize">
+    <label>Your Phone Number *</label><input id="b_phone" required placeholder="e.g. 071 123 4567">
+    <label>Date You Want To Braai *</label><input id="b_date" type="date" required>
+    <label>Time *</label>
+    <select id="b_time"><option>12:00 - Lunch</option><option>14:00 - Afternoon</option><option>16:00 - Late Afternoon</option><option>Other - I will say in notes</option></select>
+    <label>How Many People?</label>
+    <select id="b_people"><option>1-5 People</option><option>6-10 People</option><option>11-20 People</option><option>More than 20</option></select>
+    <label>Meat For Braai</label>
+    <select id="b_meat"><option>I will buy meat from SKM on the day</option><option>I will buy meat from SKM + bring my own</option><option>I am bringing my own meat</option></select>
+    <label>Anything else?</label><textarea id="b_notes" rows="3" placeholder="e.g. Birthday braai, need 10kg wors"></textarea>
+    <button class="btn" type="submit">Send Braai Booking on WhatsApp →</button>
+  </form>
+  <p style="text-align:center;font-size:13px;color:#666;margin-top:10px">It will open WhatsApp — just press Send.</p>
+</section>
+
+<script>
+function showForm(which){
+  document.getElementById('cuttingForm').style.display = which==='cuttingForm' ? 'block' : 'none';
+  document.getElementById('braaiForm').style.display = which==='braaiForm' ? 'block' : 'none';
+  document.getElementById('btnCutting').style.background = which==='cuttingForm' ? '#7A1A1A' : '#ddd';
+  document.getElementById('btnCutting').style.color = which==='cuttingForm' ? '#fff' : '#222';
+  document.getElementById('btnBraai').style.background = which==='braaiForm' ? '#7A1A1A' : '#ddd';
+  document.getElementById('btnBraai').style.color = which==='braaiForm' ? '#fff' : '#222';
+}
+document.getElementById('cuttingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var msg = "Hi SKM Butchery, I want to BOOK MEAT CUTTING.%0A%0A" +
+  "Name: " + document.getElementById('c_name').value + "%0A" +
+  "My Number: " + document.getElementById('c_phone').value + "%0A" +
+  "Date: " + document.getElementById('c_date').value + "%0A" +
+  "Cows: " + document.getElementById('c_cows').value + "%0A" +
+  "Size: " + document.getElementById('c_size').value + "%0A" +
+  "Notes: " + document.getElementById('c_notes').value;
+  window.open("https://wa.me/27660959434?text=" + msg, "_blank");
+});
+document.getElementById('braaiForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var msg = "Hi SKM Butchery, I want to BOOK A BRAAI AT THE SHOP.%0A%0A" +
+  "Name: " + document.getElementById('b_name').value + "%0A" +
+  "My Number: " + document.getElementById('b_phone').value + "%0A" +
+  "Date: " + document.getElementById('b_date').value + "%0A" +
+  "Time: " + document.getElementById('b_time').value + "%0A" +
+  "People: " + document.getElementById('b_people').value + "%0A" +
+  "Meat: " + document.getElementById('b_meat').value + "%0A" +
+  "Notes: " + document.getElementById('b_notes').value;
+  window.open("https://wa.me/27660959434?text=" + msg, "_blank");
+});
+</script>
+
+<!-- BRAAI PROMO - AFTER THE FORM -->
+<section style="padding:0 20px 35px;max-width:900px;margin:auto">
+  <div style="background:#7A1A1A;color:#fff;padding:30px 25px;border-radius:16px;text-align:center">
+    <h2 style="color:#fff;font-size:28px;margin-bottom:12px"> Do you want to braai your meat?</h2>
+    <p style="font-size:18px;line-height:1.6;max-width:600px;margin:0 auto 20px">
+      We've got you. Book your spot and skip the long lines waiting for your turn on the grill.
+    </p>
+    <a href="#book" onclick="showForm('braaiForm')" class="btn" style="background:#fff;color:#7A1A1A;padding:14px 24px;font-size:17px">Book Your Braai Spot →</a>
+    <p style="font-size:13px;opacity:.85;margin-top:12px">Buy your meat from SKM and braai it right here at the shop.</p>
+  </div>
+</section>  
 
 <section id="contact" class="contact">
   <h2 style="color:#fff">Visit Us</h2>
