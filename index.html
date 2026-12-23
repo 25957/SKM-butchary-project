@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;
 </ul></div></div>
 
 <form id="bookForm" class="reveal">
-<div class="tabs"><button type="button" class="tab active" data-tab="cutting">🔪 Meat Cutting</button><button type="button" class="tab" data-tab="braai">🔥 Braai At Shop</button></div>
+<div class="tabs"><button type="button" class="tab active" data-tab="cutting"> Meat Cutting</button><button type="button" class="tab" data-tab="braai"> Braai At Shop</button></div>
 <div><label for="name">Your Name</label><input id="name" required placeholder="e.g. Thabo Nkosi"></div>
 <div class="row2"><div><label for="phone">Phone / WhatsApp</label><input id="phone" required placeholder="e.g. 082 000 0000"></div><div><label for="people">People (braai only)</label><input id="people" type="number" min="1" placeholder="e.g. 6"></div></div>
 <div class="row2"><div><label for="date">Preferred Date</label><input id="date" type="date" required></div><div><label for="time">Preferred Time</label><select id="time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>08h00</option><option>10h00</option><option>12h00</option><option>14h00</option><option>16h00</option></select></div></div>
@@ -182,8 +182,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;
 <div class="reveal"><span class="kicker">Visit Us</span><h2>Find Us In Mtubatuba</h2></div>
 <div class="visit-grid">
 <div class="visit-card reveal"><div class="ico">📍</div><h3>Our Shop</h3><p>Lot 195 Inkosi Mtubatuba Road,<br>Shop No. 10, Mtubatuba</p><br><a href="https://www.google.com/maps/search/?api=1&query=Lot+195+Inkosi+Mtubatuba+Road+Shop+No+10+Mtubatuba" target="_blank" rel="noopener">Get Directions →</a></div>
-<div class="visit-card reveal"><div class="ico">☎️</div><h3>Call Us</h3><p><a href="tel:+27359403302">035 940 3302</a><br><a href="tel:+27660959434">066 095 9434</a></p><br><a href="https://wa.me/27660959434" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
-<div class="visit-card reveal"><div class="ico">✉️</div><h3>Email Us</h3><p><a href="mailto:skmbutchery@gmail.com">skmbutchery@gmail.com</a></p><br><a href="mailto:skmbutchery@gmail.com">Send an Email →</a></div>
+<div class="visit-card reveal"><div class="ico"></div><h3>Call Us</h3><p><a href="tel:+27359403302">035 940 3302</a><br><a href="tel:+27660959434">066 095 9434</a></p><br><a href="https://wa.me/27660959434" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
+<div class="visit-card reveal"><div class="ico"></div><h3>Email Us</h3><p><a href="mailto:skmbutchery@gmail.com">skmbutchery@gmail.com</a></p><br><a href="mailto:skmbutchery@gmail.com">Send an Email →</a></div>
 </div></div></section>
 
 <footer><div class="wrap">
@@ -225,7 +225,7 @@ const dateEl=document.getElementById('date');dateEl.min=new Date().toISOString()
 document.getElementById('bookForm').onsubmit=e=>{
 e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
-const title=service==='cutting'?'🔪 SKM Meat Cutting Booking':'🔥 SKM Braai At Shop Booking';
+const title=service==='cutting'?' SKM Meat Cutting Booking':' SKM Braai At Shop Booking';
 const lines=[title,'',`Name: ${v('name')}`,`Phone: ${v('phone')}`,`Date: ${v('date')}`,`Time: ${v('time')}`];
 if(service==='braai'&&v('people'))lines.push(`People: ${v('people')}`);
 if(v('details'))lines.push('',`Details: ${v('details')}`);
